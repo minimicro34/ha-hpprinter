@@ -59,3 +59,12 @@ Regression suites cover polling, HTTP cache, session recovery, services, LEDM ex
 - Evaluate automatic diagnostic redaction separately.
 
 Preserve existing signed releases, GPG signing and release-note conventions. Wait for all applicable checks before merging.
+
+## Home Assistant compatibility baseline (2026-12-05)
+
+Official pytest-homeassistant, Python 3.14: 129 tests passed on each of HA
+2026.11.3 and 2026.12.0; normal CI coverage 99% (minimum 80%). Next beta
+NOT TESTED. Weekly matrix Thursday 06:30 UTC, manual and applicable PR runs.
+Polling tests cancel scheduled warning handles before manually invoking callbacks
+and clean up remaining timers. INFO logs are distinct from outage warnings.
+Automated compatibility does not replace real-printer validation.
