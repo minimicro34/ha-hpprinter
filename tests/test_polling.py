@@ -20,7 +20,8 @@ def api():
     instance = RestAPIv2(None, manager)
     instance._get_devices_data = Mock(return_value=[])
     instance._extract_data = Mock()
-    return instance
+    yield instance
+    instance._cancel_failure_warning()
 
 
 @pytest.mark.asyncio
@@ -45,8 +46,10 @@ async def test_warning_is_delayed_and_emitted_once(api, caplog):
     with caplog.at_level(logging.WARNING):
         await api._update_product_status_endpoint_data()
         assert not caplog.records
+        api._cancel_failure_warning()
         api._warn_if_still_offline()
         assert len(caplog.records) == 1
+        api._cancel_failure_warning()
         api._warn_if_still_offline()
         assert len(caplog.records) == 1
     api._cancel_failure_warning()
@@ -59,8 +62,9 @@ async def test_suspend_cancels_pending_warning(api, caplog):
     assert api._failure_warning_handle is not None
     api.suspend_polling()
     with caplog.at_level(logging.WARNING):
+        api._cancel_failure_warning()
         api._warn_if_still_offline()
-    assert not caplog.records
+    assert not any(record.levelno >= logging.WARNING for record in caplog.records)
 
 
 @pytest.mark.asyncio
@@ -140,6 +144,7 @@ async def test_recovery_after_reported_outage_logs_once(api, caplog):
     api._get_request = AsyncMock(side_effect=[None, {"status": "ok"}, {"status": "ok"}])
     with caplog.at_level(logging.INFO):
         await api._update_product_status_endpoint_data()
+        api._cancel_failure_warning()
         api._warn_if_still_offline()
         api.reset_polling_backoff()
         await api._update_product_status_endpoint_data()

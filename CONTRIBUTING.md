@@ -28,6 +28,17 @@ Individual targets: `make lint`, `make format-check`, `make syntax`, `make json`
 
 Coverage applies to the entire Python integration, with a minimum of 80%. The XML report is written to `coverage.xml`. Add meaningful regression tests for changed behavior rather than tests solely to increase coverage. JavaScript tests use Node's built-in test runner without npm dependencies. Both validation and signed release workflows use `make check`.
 
+## Home Assistant compatibility
+
+Development dependencies in `requirements.txt` include the official
+`pytest-homeassistant` plugin. Use `make install-dev` as above. To test a
+specific HA release, install matching versions of Home Assistant and the plugin.
+The independent Compatibility workflow tests the previous monthly stable,
+current stable and next beta when available, every Thursday at 06:30 UTC,
+by manual dispatch and on applicable pull requests. It reports exact versions
+and warnings; NOT TESTED is not a successful test. Normal CI and the 80%
+coverage threshold remain unchanged.
+
 ## Pull requests
 
 - Target the `master` branch, keep changes focused, and explain their impact.
