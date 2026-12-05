@@ -14,7 +14,9 @@ def api():
     manager.endpoints = ["/counters"]
     manager.entry_id = "test-printer"
     manager.get_update_interval.return_value = 0
-    return RestAPIv2(None, manager)
+    instance = RestAPIv2(None, manager)
+    yield instance
+    instance._cancel_failure_warning()
 
 
 @pytest.mark.asyncio
