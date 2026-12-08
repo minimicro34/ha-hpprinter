@@ -7,7 +7,8 @@
 [![GitHub Release](https://img.shields.io/github/v/release/minimicro34/ha-hpprinter)](https://github.com/minimicro34/ha-hpprinter/releases)
 [![Validate](https://github.com/minimicro34/ha-hpprinter/actions/workflows/validate.yml/badge.svg)](https://github.com/minimicro34/ha-hpprinter/actions/workflows/validate.yml)
 [![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://www.hacs.xyz/)
-[![Home Assistant compatibility](https://img.shields.io/badge/Home%20Assistant-Compatibility-41BDF5.svg)](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-41BDF5.svg)](https://www.home-assistant.io/)
+[![Compatibility report](https://img.shields.io/badge/Compatibility-Report-41BDF5.svg)](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-☕-FFDD00?logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/minimicro34)
 [![License](https://img.shields.io/badge/License-Fork%20contributions%20GPL--3.0-blue.svg)](#licensing-and-upstream-attribution)
 
@@ -75,15 +76,13 @@ Real-printer testing is documented for the **HP ENVY 4500**. Other HP models may
 
 ### Home Assistant compatibility testing
 
-Automated compatibility checks run daily against available Home Assistant environments. See the [Home Assistant compatibility report](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) for tested commits, versions, results, test counts and coverage. Automated results do not replace real-hardware validation.
+The supported Home Assistant minimum is **2026.11.0**, validated by the fixed Minimum channel. Older versions may still work but are outside the current tested support policy. Automated compatibility checks run daily against available Home Assistant environments. See the [Home Assistant compatibility report](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) for tested commits, versions, results, test counts and coverage. Automated results do not replace real-hardware validation.
 
 ## Requirements
 
-- Home Assistant.
+- Home Assistant 2026.11.0 or newer (supported minimum).
 - An HP printer with a supported Embedded Web Server (EWS).
 - Network access from Home Assistant to the printer over HTTP or HTTPS.
-
-The repository's HACS metadata declares a minimum Home Assistant version of `2024.1.0b0`; this is not a guarantee that every release since that version has been tested. Consult the compatibility report for actual automated results.
 
 ## Installation
 
