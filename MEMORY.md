@@ -60,15 +60,17 @@ Regression suites cover polling, HTTP cache, session recovery, services, LEDM ex
 
 Preserve existing signed releases, GPG signing and release-note conventions. Wait for all applicable checks before merging.
 
-## Home Assistant compatibility baseline (2026-12-05)
+## Home Assistant compatibility
 
-Official pytest-homeassistant, Python 3.14: 129 tests passed on each of HA
-2026.11.3 and 2026.12.0; normal CI coverage 99% (minimum 80%). Next beta
-NOT TESTED. Weekly matrix Thursday 06:30 UTC, manual and applicable PR runs.
+Use the official `pytest-homeassistant` plugin with Python 3.14.
 Polling tests cancel scheduled warning handles before manually invoking callbacks
 and clean up remaining timers. INFO logs are distinct from outage warnings.
 Automated compatibility does not replace real-printer validation.
 
 ## Automated compatibility reporting
 
-Daily compatibility discovery runs at 06:30 UTC, with a full matrix every Thursday and conditional testing on other days. The automated [COMPATIBILITY.md](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) history is published on a dedicated branch after scheduled or manual default-branch runs. It records tested commit, HA/plugin versions, status and available JUnit counts; previous results are retained. Coverage remains in normal CI, not the compatibility matrix. Historical compatibility figures in this memory are snapshots, not live results. Keep this file for technical decisions and hardware validation. Monitoring remains read-only.
+Daily compatibility discovery runs at 06:30 UTC for Stable, Previous, Beta and Baseline, without special treatment on Thursdays. Scheduled tests are conditional on available matching environments and previous successful tests for the current commit. Manual and applicable PR runs remain supported.
+
+The automated [COMPATIBILITY.md](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) history on the dedicated branch records tested commits, HA/plugin versions, statuses and available JUnit counts. Distinguish PASSED, FAILED, NOT TESTED and SKIPPED. Coverage remains in normal CI, not the compatibility matrix. Consult the corresponding CI runs for current results and coverage; do not duplicate changing figures here.
+
+Maintain this file manually for technical decisions, implementation constraints and hardware validation. Monitoring remains read-only.
