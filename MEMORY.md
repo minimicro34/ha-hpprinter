@@ -1,7 +1,5 @@
 # Technical memory
 
-Baseline: HP Printer 3.1.0, reviewed on 2026-12-05.
-
 ## Provenance
 
 The original integration is elad-bar/ha-hpprinter. The changelog records upstream releases through 2.0.5 and maintenance of this fork beginning with 3.0.0 on 2026-10-26. Preserve attribution and the README licensing caveat; upstream code had no explicit license.
