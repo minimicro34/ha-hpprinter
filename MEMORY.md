@@ -68,3 +68,7 @@ NOT TESTED. Weekly matrix Thursday 06:30 UTC, manual and applicable PR runs.
 Polling tests cancel scheduled warning handles before manually invoking callbacks
 and clean up remaining timers. INFO logs are distinct from outage warnings.
 Automated compatibility does not replace real-printer validation.
+
+## Automated compatibility reporting
+
+Daily compatibility discovery runs at 06:30 UTC, with a full matrix every Thursday and conditional testing on other days. The automated [COMPATIBILITY.md](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) history is published on a dedicated branch after scheduled or manual default-branch runs. It records tested commit, HA/plugin versions, status and available JUnit counts; previous results are retained. Coverage remains in normal CI, not the compatibility matrix. Historical compatibility figures in this memory are snapshots, not live results. Keep this file for technical decisions and hardware validation. Monitoring remains read-only.
