@@ -30,6 +30,10 @@ Configuration support multiple HP Printer devices through Configuration -> Integ
 
 - HP Printer with EWS (Embedded Web Server) support
 
+### Home Assistant compatibility testing
+
+Automated compatibility checks run daily against available Home Assistant environments. See the [Home Assistant compatibility report](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) for tested commits, versions, results, test counts and coverage. Automated results do not replace real-hardware validation.
+
 ### Installations via HACS [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 
 - In HACS, add `minimicro34/ha-hpprinter` as a custom integration repository, install **HP Printer**, then restart Home Assistant
