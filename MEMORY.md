@@ -1,7 +1,5 @@
 # Technical memory
 
-Baseline: HP Printer 3.1.0, reviewed on 2026-12-05.
-
 ## Provenance
 
 The original integration is elad-bar/ha-hpprinter. The changelog records upstream releases through 2.0.5 and maintenance of this fork beginning with 3.0.0 on 2026-10-26. Preserve attribution and the README licensing caveat; upstream code had no explicit license.
@@ -69,7 +67,7 @@ Automated compatibility does not replace real-printer validation.
 
 ## Automated compatibility reporting
 
-Daily compatibility discovery runs at 06:30 UTC for Stable, Previous, Beta and Baseline, without special treatment on Thursdays. Scheduled tests are conditional on available matching environments and previous successful tests for the current commit. Manual and applicable PR runs remain supported.
+Daily compatibility discovery runs at 06:30 UTC for Stable, Previous, Beta, a fixed Minimum and conditional Baseline. The supported minimum is Home Assistant 2026.11.0, validated by the Minimum channel; this is a support policy, not proof that earlier versions are incompatible. Scheduled tests are conditional on available matching environments and previous successful tests for the current commit. Manual and applicable PR runs remain supported.
 
 The automated [COMPATIBILITY.md](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) history on the dedicated branch records tested commits, HA/plugin versions, statuses and available JUnit counts. Distinguish PASSED, FAILED, NOT TESTED and SKIPPED. Compatibility reports include non-blocking Python line coverage of the integration. Compare equivalent test suites on the same commit across HA versions. Normal CI coverage thresholds remain authoritative. Consult the corresponding CI runs for current results and coverage; do not duplicate changing figures here.
 
