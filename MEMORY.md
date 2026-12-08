@@ -34,7 +34,7 @@ hpprinter.force_update resumes polling, clears backoff and refreshes endpoints i
 
 ## Device and frontend compatibility
 
-Preserve registry identifiers and entity unique IDs. Retain compatibility with both legacy dictionary and newer attribute-based DeviceInfo where supported.
+Preserve registry identifiers and entity unique IDs. Preserve existing handling of legacy dictionary and newer attribute-based DeviceInfo where relevant to the supported environments and existing registry data. This does not extend the official HA support policy to older versions; verify the implementation before removing compatibility handling.
 
 Use printer-reported copy totals, distinguish flatbed acquisitions from printed copies, select the correct Wi-Fi adapter, decode hexadecimal SSIDs and use the highest event sequence number for latest events.
 
@@ -46,7 +46,7 @@ The current diagnostics exporter includes debug data and entity states without a
 
 HP ENVY 4500 is the documented real-printer validation model. Do not generalize hardware validation to other models.
 
-Regression suites cover polling, HTTP cache, session recovery, services, LEDM extraction, lifecycle, entities and Lovelace rendering. Run make check with Python 3.14, Node.js 24 and at least 80% global Python coverage.
+Regression suites cover polling, HTTP cache, session recovery, services, LEDM extraction, lifecycle, entities and Lovelace rendering.
 
 ## Open investigations
 
@@ -56,19 +56,10 @@ Regression suites cover polling, HTTP cache, session recovery, services, LEDM ex
 - Establish upstream redistribution permissions before seeking official catalog inclusion.
 - Evaluate automatic diagnostic redaction separately.
 
-Preserve existing signed releases, GPG signing and release-note conventions. Wait for all applicable checks before merging.
-
 ## Home Assistant compatibility
 
-Use the official `pytest-homeassistant` plugin with Python 3.14.
 Polling tests cancel scheduled warning handles before manually invoking callbacks
 and clean up remaining timers. INFO logs are distinct from outage warnings.
 Automated compatibility does not replace real-printer validation.
 
-## Automated compatibility reporting
-
-Daily compatibility discovery runs at 06:30 UTC for Stable, Previous, Beta, a fixed Minimum and conditional Baseline. The supported minimum is Home Assistant 2026.11.0, validated by the Minimum channel; this is a support policy, not proof that earlier versions are incompatible. Scheduled tests are conditional on available matching environments and previous successful tests for the current commit. Manual and applicable PR runs remain supported.
-
-The automated [COMPATIBILITY.md](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) history on the dedicated branch records tested commits, HA/plugin versions, statuses and available JUnit counts. Distinguish PASSED, FAILED, NOT TESTED and SKIPPED. Compatibility reports include non-blocking Python line coverage of the integration. Compare equivalent test suites on the same commit across HA versions. Normal CI coverage thresholds remain authoritative. Consult the corresponding CI runs for current results and coverage; do not duplicate changing figures here.
-
-Maintain this file manually for technical decisions, implementation constraints and hardware validation. Monitoring remains read-only.
+For permanent validation, support and release rules, see AGENTS.md and CONTRIBUTING.md. Consult the generated [COMPATIBILITY.md](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) for automated results rather than recording changing CI metrics here.
