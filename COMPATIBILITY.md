@@ -2,6 +2,19 @@
 
 Newest runs first. Skipped runs do not invalidate earlier results.
 
+## 2026-12-12T22:45:19+00:00 — [run 49036010653, attempt 1](https://github.com/minimicro34/ha-hpprinter/actions/runs/49036010653/attempts/1)
+
+Tested commit: `bfcafc36cf6ed4b29962f7b77629b8c68f8b1233`
+
+| Channel | HA | pytest plugin | Status | Tests | Coverage |
+|---|---|---|---|---|---|
+| stable | 2026.12.2 | 2026.12.2 | PASSED | tests: 129, failures: 0, errors: 0, skipped: 0 | 99.14% |
+| previous | 2026.11.3 | 2026.11.3 | PASSED | tests: 129, failures: 0, errors: 0, skipped: 0 | 99.14% |
+| beta | unavailable | — | NOT TESTED | — | — |
+| minimum | 2026.11.0 | 2026.11.0 | PASSED | tests: 129, failures: 0, errors: 0, skipped: 0 | 99.14% |
+
+Python target: 3.14. Coverage: non-blocking Python line coverage of the integration. Compare only equivalent test suites on the same commit. Missing or unsuccessful measurements are shown as —. Normal CI coverage thresholds remain unchanged.
+
 ## 2026-12-11T23:56:22+00:00 — [run 48901876269, attempt 1](https://github.com/minimicro34/ha-hpprinter/actions/runs/48901876269/attempts/1)
 
 Tested commit: `4ac9fd414bc1540ecf0990ad18e76a96639c97b7`
