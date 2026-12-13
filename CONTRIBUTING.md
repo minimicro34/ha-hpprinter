@@ -26,14 +26,14 @@ make check
 
 Individual targets: `make lint`, `make format-check`, `make syntax`, `make json`, `make test`, `make coverage`, and `make test-js`.
 
-Coverage applies to the entire Python integration, with a minimum of 80%. The XML report is written to `coverage.xml`. Add meaningful regression tests for changed behavior rather than tests solely to increase coverage. JavaScript tests use Node's built-in test runner without npm dependencies. Both validation and signed release workflows use `make check`.
+Coverage applies to the entire Python integration, with a minimum of 90%. The XML report is written to `coverage.xml`. Add meaningful regression tests for changed behavior rather than tests solely to increase coverage. JavaScript tests use Node's built-in test runner without npm dependencies. Both validation and signed release workflows use `make check`.
 
 ## Home Assistant compatibility
 
 Development dependencies in `requirements.txt` include the official
 `pytest-homeassistant` plugin. Use `make install-dev` as above. To test a
 specific HA release, install matching versions of Home Assistant and the plugin.
-The independent Compatibility workflow runs daily according to the schedule defined in `.github/workflows/compatibility.yml`, manually and on applicable pull requests, testing Stable, Previous, Beta, fixed Minimum (Home Assistant 2026.11.0) and conditional Baseline when matching environments are available. Scheduled tests may be skipped if the same environment and commit have already passed. See the [generated compatibility report](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) for tested commits, exact versions, statuses, test counts and informative coverage. NOT TESTED and SKIPPED are not new successful validations. Normal CI and the 80% coverage gate remain authoritative.
+The independent Compatibility workflow runs daily according to the schedule defined in `.github/workflows/compatibility.yml`, manually and on applicable pull requests, testing Stable, Previous, Beta, fixed Minimum (Home Assistant 2026.11.0) and conditional Baseline when matching environments are available. Scheduled tests may be skipped if the same environment and commit have already passed. See the [generated compatibility report](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md) for tested commits, exact versions, statuses, test counts and informative coverage. NOT TESTED and SKIPPED are not new successful validations. Normal CI and the 90% coverage gate remain authoritative.
 
 ## Pull requests
 

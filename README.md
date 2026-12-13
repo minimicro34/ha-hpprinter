@@ -302,7 +302,7 @@ make install-dev
 make check
 ```
 
-The validation workflow includes Python quality checks and tests, JavaScript card tests, HACS validation and Hassfest. Normal CI requires at least 80% Python coverage. Compatibility results are maintained separately on the [compatibility-report branch](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md).
+The validation workflow includes Python quality checks and tests, JavaScript card tests, HACS validation and Hassfest. Normal CI requires at least 90% Python coverage. Compatibility results are maintained separately on the [compatibility-report branch](https://github.com/minimicro34/ha-hpprinter/blob/compatibility-report/COMPATIBILITY.md).
 
 ## Contributing
 
