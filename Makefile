@@ -24,7 +24,7 @@ test:
 	$(PYTHON) -m pytest tests -q
 
 coverage:
-	$(PYTHON) -m pytest tests -q --cov=$(subst /,.,$(COMPONENT)) --cov-report=term-missing --cov-report=xml:coverage.xml --cov-fail-under=80
+	$(PYTHON) -m pytest tests -q --cov=$(subst /,.,$(COMPONENT)) --cov-report=term-missing --cov-report=xml:coverage.xml --cov-fail-under=90
 
 test-js:
 	$(NODE) --test tests/test_lovelace_card.mjs

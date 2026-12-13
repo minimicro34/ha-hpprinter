@@ -20,7 +20,7 @@ Maintain custom_components/hpprinter/www/hpprinter-card.js. Preserve versioned r
 
 ## Validation
 
-Use Python 3.14 and Node.js 24. Follow CONTRIBUTING.md and run make check, including Python and JavaScript regression tests and at least 80% global Python coverage. Distinguish automated tests from real-printer validation.
+Use Python 3.14 and Node.js 24. Follow CONTRIBUTING.md and run make check, including Python and JavaScript regression tests and at least 90% global Python coverage. Distinguish automated tests from real-printer validation.
 
 ## Attribution and licensing
 
